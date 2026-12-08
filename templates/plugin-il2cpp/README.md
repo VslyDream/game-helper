@@ -14,6 +14,7 @@
 | `src/Api.cs` | `HttpListener` 127.0.0.1: `GET /api/state`, `POST /api/action`, `GET /api/commands`, `GET /api/screenshot`. Проверяет Origin и Host, требует JSON для изменяющих запросов, хранит ответы на последние 64 `id`. Реестр: `Api.Register(command, handler, unavailable, info)`. |
 | `src/State.cs` | Сборка состояния. Следит за сменой уровня: при входе повторно применяет читы (CORE-17) и запускает самопроверку, при выходе откатывает читы и ставит `timeScale = 1`. |
 | `src/Commands.cs` | `game.close`, `cheat.set`, `cheat.run`, класс `Cheat` (apply/revert, сохранение в `ConfigEntry`), образцы: `exampleToggle`, `pause` (не запоминается), `speed` (0 после перезапуска сбрасывается). |
+| `src/RecordingCheck.cs` | Готовность к записи (CORE-23): прочитать музыку и язык интерфейса, команды `recording.music.off` и `recording.language.english`. Заполнить под игру; пока не заполнено, панель молчит, кнопки недоступны. |
 | `src/HookReport.cs` | `HookReport.Patch(...)` записывает, найден ли метод и встал ли патч. `Expect(...)` — живые проверки на уровне. Читы с проблемной зависимостью получают `availability["cheat:<id>"]` с причиной (CORE-22). |
 | `src/Inspect.cs` | Команды только для агента: `inspect.types/find/get/set/invoke`, `log.tail`. Регистрируются при `[Dev] DevTools=true`. Ограничения описаны в начале файла. |
 | `src/Screenshot.cs` | `CaptureScreenshotAsTexture` + `EncodeToPNG/JPG`, уменьшение, ожидание N кадров. Перегрузку `CaptureScreenshot(string)` на Unity 6 через interop не использовать. |

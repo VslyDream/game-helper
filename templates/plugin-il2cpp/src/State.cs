@@ -129,6 +129,7 @@ public static class State
 
         Section("hooks", HookReport.Build);
         Section("cheats", Cheats.StateJson);
+        Section("recordingCheck", RecordingCheck.Build);
         Section("settings", () => new JsonObject
         {
             ["gamePath"] = BepInEx.Paths.GameRootPath,

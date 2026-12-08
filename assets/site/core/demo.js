@@ -22,6 +22,10 @@ export async function createDemoBridge(config) {
   };
   context.on('game.launch', () => {state.gameRunning = true; state.connection = 'level'});
   context.on('game.close', () => {state.gameRunning = false; state.connection = 'closed'});
+  // CORE-23: the demo starts «not ready for recording» so the yellow notice is visible.
+  state.recordingCheck ||= {music:true, language:'ru', languageName:'Русский'};
+  context.on('recording.music.off', () => {state.recordingCheck.music = false});
+  context.on('recording.language.english', () => {Object.assign(state.recordingCheck, {language:'en', languageName:'English'})});
   state.availability['game.launch'].enabled = !state.gameRunning;
   state.availability['game.close'].enabled = state.gameRunning;
   const active = ['cheats', 'settings'];
