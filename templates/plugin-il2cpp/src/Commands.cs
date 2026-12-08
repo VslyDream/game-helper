@@ -39,6 +39,7 @@ public static class Commands
 
         Api.Register("cheat.set", Cheats.Set);
         Api.Register("cheat.run", Cheats.Run);
+        RecordingCheck.Register(); // CORE-23, обязательно для каждой игры
 
         // ---- образцы (удалить/заменить под игру) ----
         Cheats.Add(new Cheat

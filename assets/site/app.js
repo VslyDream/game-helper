@@ -3,6 +3,7 @@ import {syncHotkeyBadges} from './modules/cheats/index.js';
 import {createBridge} from './core/bridge.js';
 import {mountNavigation} from './core/navigation.js';
 import {createPins} from './core/pins.js';
+import {mountRecordingCheck} from './core/recording.js';
 
 async function start() {
   const configResponse = await fetch('./config.json');
@@ -61,6 +62,7 @@ async function start() {
   }
   const cheats = await modules.cheats;
   const cheatLayout = cheats.mount(sections.cheats, context);
+  mountRecordingCheck(sections.cheats, cheatLayout, context);
   if (selected.has('freecam')) {
     const camera = await modules.freecam;
     camera.mount(cheatLayout, context);
