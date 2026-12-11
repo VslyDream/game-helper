@@ -4,8 +4,7 @@
 <meta charset="utf-8">
 <title>Панель читов — Amber Console 2.1</title>
 <script src="./support.js"></script>
-<link rel="stylesheet" href="/_blob/c925c791df67b6be788fe58c255c79f2">
-<link rel="stylesheet" href="/_blob/41fe1aaa935c1c47ee1f192001782ca6">
+<link rel="stylesheet" href="vendor/dist/amber-console.css">
 </head>
 <body>
 <x-dc>
@@ -15,11 +14,11 @@
 <style>
 body{margin:0}
 /* glow-scope */.ac-root:not(.ac-bloom){--ac-drive-dim: 0.7; --ac-drive-faint: 0.41; --ac-glow-text: 0 0 2px rgba(var(--ac-halo-1), 0.6), 0 0 calc(9px * var(--ac-halo-spread, 1)) rgba(var(--ac-halo-2), calc(0.26 * var(--ac-halo-scatter, 1))), 0 0 calc(24px * var(--ac-halo-spread, 1)) rgba(var(--ac-halo-3), calc(0.1 * var(--ac-halo-scatter, 1))); --ac-glow-text-dim: 0 0 2px rgba(var(--ac-halo-1), calc(0.6 * var(--ac-drive-dim))), 0 0 calc(9px * var(--ac-halo-spread, 1)) rgba(var(--ac-halo-2), calc(0.26 * var(--ac-halo-scatter, 1) * var(--ac-drive-dim))), 0 0 calc(24px * var(--ac-halo-spread, 1)) rgba(var(--ac-halo-3), calc(0.1 * var(--ac-halo-scatter, 1) * var(--ac-drive-dim))); --ac-glow-text-faint: 0 0 2px rgba(var(--ac-halo-1), calc(0.6 * var(--ac-drive-faint))), 0 0 calc(9px * var(--ac-halo-spread, 1)) rgba(var(--ac-halo-2), calc(0.26 * var(--ac-halo-scatter, 1) * var(--ac-drive-faint))), 0 0 calc(24px * var(--ac-halo-spread, 1)) rgba(var(--ac-halo-3), calc(0.1 * var(--ac-halo-scatter, 1) * var(--ac-drive-faint))); --ac-glow-box: 0 0 calc(8px * var(--ac-halo-spread, 1)) rgba(var(--ac-halo-1), calc(0.32 * var(--ac-halo-scatter, 1))), inset 0 0 10px rgba(var(--ac-halo-1), 0.07); --ac-glow-box-dim: 0 0 calc(8px * var(--ac-halo-spread, 1)) rgba(var(--ac-halo-1), calc(0.32 * var(--ac-halo-scatter, 1) * var(--ac-drive-faint))), inset 0 0 10px rgba(var(--ac-halo-1), calc(0.07 * var(--ac-drive-faint))); --ac-edge-3d: 2px 2px 0 rgba(var(--ac-halo-1), 0.92), 5px 5px 0 rgba(var(--ac-halo-1), 0.6); --ac-edge-3d-in: inset 2px 2px 0 rgba(0, 0, 0, 0.34), inset 5px 5px 0 rgba(0, 0, 0, 0.18); --ac-persist: 105ms; --ac-decay: min(var(--ac-persist), 250ms); --ac-decay-fast: min(var(--ac-persist), 60ms); --ac-persist-tail: var(--ac-persist); --ac-decay-ease: cubic-bezier(0.1, 0.72, 0.22, 1); --ac-flicker: 1; --ac-mesh-pitch: 3px; --ac-mesh-wire: 0.075; --ac-blink-name: ac-blink; --ac-blink-ease: steps(1);}
-@font-face{font-family:SMTiny5;src:url("/_blob/c4b692e3fe498090632137f217504d6c") format("woff");unicode-range:U+0400-052F,U+2116;font-display:swap}
-@font-face{font-family:SMVTcyr;src:url("/_blob/6c6a52d20dda1b84c0b47beafa024691") format("truetype");unicode-range:U+0400-052F,U+2116;font-display:swap}
+@font-face{font-family:Tiny5Cyr;src:url("fonts/tiny5-cyrillic.woff") format("woff");unicode-range:U+0400-052F,U+2116;font-display:swap}
+@font-face{font-family:VTCyr;src:url("fonts/vt-cyrillic.ttf") format("truetype");unicode-range:U+0400-052F,U+2116;font-display:swap}
 </style>
 </helmet>
-<div class="ac-root ac-classic ac-screen ac-crt" data-ac-emitter="p7" data-ac-screen="" data-ac-tech="crt" style="color: var(--ac-ink); background: var(--ac-screen); --ac-font-terminal: VT323, SMVTcyr, ui-monospace, monospace; --ac-font-micro: Silkscreen, SMTiny5, ui-monospace, monospace; font-family: var(--ac-font-terminal); min-height: 100vh;"><span class="ac-retrace"></span>
+<div class="ac-root ac-classic ac-screen ac-crt" data-ac-emitter="p7" data-ac-screen="" data-ac-tech="crt" style="color: var(--ac-ink); background: var(--ac-screen); --ac-font-terminal: VT323, VTCyr, ui-monospace, monospace; --ac-font-micro: Silkscreen, Tiny5Cyr, ui-monospace, monospace; font-family: var(--ac-font-terminal); min-height: 100vh;"><span class="ac-retrace"></span>
 
 
 
