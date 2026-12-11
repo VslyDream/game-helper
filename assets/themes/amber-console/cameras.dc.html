@@ -1,0 +1,910 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Панель читов — Amber Console 2.1</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/c925c791df67b6be788fe58c255c79f2">
+<link rel="stylesheet" href="/_blob/41fe1aaa935c1c47ee1f192001782ca6">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=VT323&amp;family=Silkscreen&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+/* glow-scope */.ac-root:not(.ac-bloom){--ac-drive-dim: 0.7; --ac-drive-faint: 0.41; --ac-glow-text: 0 0 2px rgba(var(--ac-halo-1), 0.6), 0 0 calc(9px * var(--ac-halo-spread, 1)) rgba(var(--ac-halo-2), calc(0.26 * var(--ac-halo-scatter, 1))), 0 0 calc(24px * var(--ac-halo-spread, 1)) rgba(var(--ac-halo-3), calc(0.1 * var(--ac-halo-scatter, 1))); --ac-glow-text-dim: 0 0 2px rgba(var(--ac-halo-1), calc(0.6 * var(--ac-drive-dim))), 0 0 calc(9px * var(--ac-halo-spread, 1)) rgba(var(--ac-halo-2), calc(0.26 * var(--ac-halo-scatter, 1) * var(--ac-drive-dim))), 0 0 calc(24px * var(--ac-halo-spread, 1)) rgba(var(--ac-halo-3), calc(0.1 * var(--ac-halo-scatter, 1) * var(--ac-drive-dim))); --ac-glow-text-faint: 0 0 2px rgba(var(--ac-halo-1), calc(0.6 * var(--ac-drive-faint))), 0 0 calc(9px * var(--ac-halo-spread, 1)) rgba(var(--ac-halo-2), calc(0.26 * var(--ac-halo-scatter, 1) * var(--ac-drive-faint))), 0 0 calc(24px * var(--ac-halo-spread, 1)) rgba(var(--ac-halo-3), calc(0.1 * var(--ac-halo-scatter, 1) * var(--ac-drive-faint))); --ac-glow-box: 0 0 calc(8px * var(--ac-halo-spread, 1)) rgba(var(--ac-halo-1), calc(0.32 * var(--ac-halo-scatter, 1))), inset 0 0 10px rgba(var(--ac-halo-1), 0.07); --ac-glow-box-dim: 0 0 calc(8px * var(--ac-halo-spread, 1)) rgba(var(--ac-halo-1), calc(0.32 * var(--ac-halo-scatter, 1) * var(--ac-drive-faint))), inset 0 0 10px rgba(var(--ac-halo-1), calc(0.07 * var(--ac-drive-faint))); --ac-edge-3d: 2px 2px 0 rgba(var(--ac-halo-1), 0.92), 5px 5px 0 rgba(var(--ac-halo-1), 0.6); --ac-edge-3d-in: inset 2px 2px 0 rgba(0, 0, 0, 0.34), inset 5px 5px 0 rgba(0, 0, 0, 0.18); --ac-persist: 105ms; --ac-decay: min(var(--ac-persist), 250ms); --ac-decay-fast: min(var(--ac-persist), 60ms); --ac-persist-tail: var(--ac-persist); --ac-decay-ease: cubic-bezier(0.1, 0.72, 0.22, 1); --ac-flicker: 1; --ac-mesh-pitch: 3px; --ac-mesh-wire: 0.075; --ac-blink-name: ac-blink; --ac-blink-ease: steps(1);}
+@font-face{font-family:SMTiny5;src:url("/_blob/c4b692e3fe498090632137f217504d6c") format("woff");unicode-range:U+0400-052F,U+2116;font-display:swap}
+@font-face{font-family:SMVTcyr;src:url("/_blob/6c6a52d20dda1b84c0b47beafa024691") format("truetype");unicode-range:U+0400-052F,U+2116;font-display:swap}
+</style>
+</helmet>
+<div class="ac-root ac-classic ac-screen ac-crt" data-ac-emitter="p7" data-ac-screen="" data-ac-tech="crt" style="color: var(--ac-ink); background: var(--ac-screen); --ac-font-terminal: VT323, SMVTcyr, ui-monospace, monospace; --ac-font-micro: Silkscreen, SMTiny5, ui-monospace, monospace; font-family: var(--ac-font-terminal); min-height: 100vh;"><span class="ac-retrace"></span>
+
+
+
+<nav class="ac-nav ac-nav--sticky">
+<span class="ac-nav__mark">[GAME_NAME]</span>
+<div class="ac-nav__links"><a class="ac-nav__link" href="index.html">UI<br></a><a aria-current="page" class="ac-nav__link" href="server.html">Ники<br></a><a class="ac-nav__link" href="index.html">Freecam</a><a class="ac-nav__link" href="radar.html">God_Mode<br></a><a class="ac-nav__link" href="terminal.html">Invisible_Mode<br></a><a class="ac-nav__link" href="guide.html">Endless_Mode</a><a aria-label="Source on GitHub (opens in a new tab)" class="ac-nav__link doc-nav-out" href="https://github.com/DutchDiederik/AmberConsole" rel="noopener" target="_blank">GitHub</a></div>
+<span class="ac-nav__meta"><span class="doc-nav-display">DISPLAY:<span data-ac-display-out="label">CRT · P7</span></span></span>
+</nav>
+
+
+
+
+<main class="ac-screen__body" id="content">
+<div class="doc-console-head" style="flex-direction: row">
+<div>
+<div class="doc-wordmark">[BUILD]</div>
+<h1 id="headline" style="border-style: none">[FORK_CODE]</h1>
+</div>
+
+<div aria-label="Server views" class="ac-tabs" data-ac="tabs" role="tablist" style="gap: 12px">
+<button aria-controls="view-overview" aria-selected="{{ sel.overview }}" onClick="{{ go.overview }}" class="ac-tab" id="tab-overview" role="tab" type="button" style="padding-bottom: 16px">Главная</button>
+<button aria-controls="view-services" aria-selected="{{ sel.services }}" onClick="{{ go.services }}" class="ac-tab" id="tab-services" role="tab" type="button" style="padding-bottom: 16px">Камера</button><button aria-controls="view-storage" aria-selected="{{ sel.storage }}" onClick="{{ go.storage }}" class="ac-tab" id="tab-storage" role="tab" type="button" style="padding-bottom: 16px">Читы</button><button aria-controls="view-storage" aria-selected="{{ sel.storage }}" onClick="{{ go.services }}" class="ac-tab" id="tab-storage" role="tab" type="button" style="padding-bottom: 16px">Постановка</button>
+<button aria-controls="view-storage" aria-selected="{{ sel.storage }}" onClick="{{ go.storage }}" class="ac-tab" id="tab-storage" role="tab" type="button" style="padding-bottom: 16px">Сохранения</button><button aria-controls="view-storage" aria-selected="{{ sel.storage }}" onClick="{{ go.storage }}" class="ac-tab" id="tab-storage" role="tab" type="button" style="padding-bottom: 16px">Боты</button><button aria-controls="view-storage" aria-selected="{{ sel.storage }}" onClick="{{ go.storage }}" class="ac-tab" id="tab-storage" role="tab" type="button" style="padding-bottom: 16px">Графика</button>
+</div>
+</div>
+
+<div class="ac-statusbar ac-statusbar--line ac-push" style="padding-top: 16px; padding-bottom: 16px; padding-right: 16px; padding-left: 16px; border-color: var(--ac-emit-90)"><div class="ac-readout__label">КАМЕРА</div><span id="st-ant">ВАЛЮТЫ</span><span id="st-trails">ПРЕДМЕТЫ</span><span id="st-trails">ИГРОКИ</span><span id="st-ir"><span style="letter-spacing: 0.88px">NPS / ВРАГИ</span></span><span>КВЕСТЫ / ПРОКАЧКА</span><span id="st-ant">КАРТЫ / ЛОКАЦИИ</span><span id="st-pres"><span style="letter-spacing: 0.88px">Экспорт UI</span></span><span class="ac-spacer"></span><span id="clock" style="display: none">ON AIR 00:00:00</span></div><main class="ac-screen__body" id="content" style="gap: 18px; padding-top: 8px">
+<div class="ac-panel">
+<span class="ac-panel__title">ЗАПИСЬ OBS</span>
+<div class="ac-stack" style="--ac-gap: 10px;">
+
+
+<div class="ac-row ac-row--wrap" style="--ac-gap: 10px; gap: 8px"><button type="button" class="ac-btn">● ЗАПИСЬ | F9</button><button type="button" class="ac-btn ac-btn--dim">■ СТОП | F9</button><button type="button" class="ac-btn">◆ ОТМЕТКА | F8</button><button type="button" class="ac-btn">ПОДКЛЮЧЕНИЕ К OBS</button><span class="ac-spacer"></span><span id="clock" style="text-align: left; font-size: 22px; flex-grow: 0; position: static; line-height: 2; color: var(--ac-emit-100)"><span style="color: var(--ac-emit-100); font-size: 22px; letter-spacing: 0.88px; text-transform: none">●</span></span><span id="clock" style="text-align: left; font-size: 38px; flex-grow: 0; position: static; color: var(--ac-emit-100)">ON AIR</span><span id="clock" style="text-align: left; font-size: 38px; flex-grow: 0; position: static; color: var(--ac-emit-100)">|</span><span id="clock" style="text-align: left; font-size: 38px; flex-grow: 0; position: static; color: var(--ac-emit-90)">00:03:26</span></div>
+<sc-for list="{{ capToggles }}" as="t" hint-placeholder-count="2">
+<button type="button" class="ac-toggle {{ t.cls }}" aria-pressed="{{ t.on }}" onClick="{{ t.flip }}"><span>{{ t.label }}</span><span class="ac-toggle__track"><span class="ac-toggle__thumb"></span></span><span class="ac-toggle__state">{{ t.txt }}</span></button>
+</sc-for>
+<div class="ac-readout"></div></div>
+</div><section class="ac-panel el-wide" style="padding-bottom: 16px; padding-top: 16px; display: none" data-om-label="ПОДКЛЮЧЕНИЕ"><span class="ac-panel__title">Диалог · ac-dialog<span style="letter-spacing: 2.16px"> ·&nbsp;КНОПКА: ПОДКЛЮЧЕНИЕ</span></span>
+<div class="ac-dialog" style="position: static; display: block; margin: 0; max-width: 640px">
+<h2 class="ac-dialog__title">ПОДКЛЮЧЕНИЕ К OBS</h2>
+<div class="ac-dialog__body" style="padding-top: 16px; padding-right: 16px; padding-bottom: 16px; padding-left: 16px; display: flex; align-items: center; gap: 8px"><span style="letter-spacing: 0.88px">В OBS: Tools → WebSocket Server Settings →</span><span style="font-size: 22px; letter-spacing: 0px; padding-top: 4px">🗹</span><span>Enable</span><br></div><div class="ac-stack" style="--ac-gap: 12px; padding-top: 16px; padding-right: 32px; padding-bottom: 32px; padding-left: 16px; gap: 16px; flex-direction: row">
+<label class="ac-field ac-field--block"><span class="ac-field__label">АДРЕС</span><input class="ac-input ac-input--block" type="text" value="http://127.0.0.1"></label><label class="ac-field ac-field--block"><span class="ac-field__label">ПОРТ</span><input class="ac-input ac-input--block" type="text" value="18764"></label><label class="ac-field"><span class="ac-field__label"><span style="letter-spacing: 0.72px">ПАРОЛЬ</span></span><input class="ac-input" type="text" value="****" style="width: 100%; position: static"></label>
+<label class="ac-field ac-field--block ac-field--invalid" style="display: none"></label>
+
+
+</div>
+<div class="ac-dialog__actions"><button type="button" class="ac-btn ac-btn--dim">Отмена</button><button type="button" class="ac-btn ac-btn--filled">СОХРАНИТЬ</button></div>
+</div>
+</section><div class="doc-console-head" style="gap: 24px; padding-left: 0px; padding-bottom: 8px; padding-top: 8px">
+<div>
+<div class="doc-wordmark" style="line-height: 1.2; display: none">FREECAMERA</div>
+<h1 id="headline"><span style="letter-spacing: 4.4px; color: var(--ac-ink); font-family: var(--ac-font-terminal)">FREECAM</span><br></h1>
+</div>
+
+<div class="ac-row ac-row--wrap" style="--ac-gap: 8px; gap: 8px">
+<button aria-pressed="true" class="ac-btn" data-pres="HEAD-UP" type="button">FREECAM</button>
+<button aria-pressed="false" class="ac-btn" data-pres="NORTH-UP" type="button">TIMELAPS</button>
+<button aria-pressed="false" class="ac-btn" data-pres="COURSE-UP" type="button">CUSTOM VIEW 1</button><button aria-pressed="false" class="ac-btn" data-pres="COURSE-UP" type="button">CUSTOM VIEW 2</button>
+</div>
+</div>
+<div class="ac-grid ac-grid--console" style="position: static; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px">
+
+
+
+<div class="ac-stack" style="--ac-gap: 18px; flex-direction: column" data-om-label="1">
+<div class="ac-panel ac-panel--bar">
+<div class="ac-panel__barTitle" style="text-align: center">FPS</div>
+<div class="ac-readout" style="justify-content: flex-start; align-items: center">
+<div class="ac-readout__value" id="b-size">67<span class="ac-readout__unit">FPS</span></div>
+<span class="ac-row ac-row--wrap" style="--ac-gap: 8px; text-align: center"><span class="ac-badge ac-badge--dim"><span style="letter-spacing: 0.64px; text-align: right">Frame RATE Lock</span></span><span class="ac-badge ac-badge--dim" style="color: var(--ac-emit-90); border-color: var(--ac-emit-90)"><span style="letter-spacing: 0.64px; text-align: right">VSYNC</span></span></span>
+</div>
+</div>
+
+
+
+</div><div class="ac-stack" style="--ac-gap: 18px; flex-direction: column" data-om-label="1">
+<div class="ac-panel ac-panel--bar">
+<div class="ac-panel__barTitle">PING</div>
+<div class="ac-readout">
+<div class="ac-readout__value" id="b-size">54.2<span class="ac-readout__unit">MS</span></div>
+<div class="ac-readout__label ac-readout__label--plain" id="b-when">SERVER_01</div>
+</div>
+</div>
+
+
+
+</div><div class="ac-stack" style="--ac-gap: 18px; flex-direction: column" data-om-label="1">
+<div class="ac-panel ac-panel--bar">
+<div class="ac-panel__barTitle">DISK</div>
+<div class="ac-readout">
+<div class="ac-readout__value" id="b-size">41.2<span class="ac-readout__unit">GB</span></div>
+<div class="ac-readout__label ac-readout__label--plain" id="b-when">TODAY USED: 6.7 GB</div>
+</div>
+</div>
+
+
+
+</div><div class="ac-stack" style="--ac-gap: 18px; flex-direction: column" data-om-label="1">
+<div class="ac-panel ac-panel--bar">
+<div class="ac-panel__barTitle">DIMENTIONS</div>
+<div class="ac-readout">
+<div class="ac-readout__value" id="b-size">1920<span class="ac-readout__unit">X</span><span class="ac-readout__unit"><span style="color: var(--ac-emit-100); font-size: 44px; letter-spacing: 2.64px">1080</span></span><span class="ac-readout__unit" style="display: none">PX</span></div>
+<div class="ac-readout__label ac-readout__label--plain" id="b-when" style="display: none">FULL HD</div><span class="ac-row ac-row--wrap" style="--ac-gap: 8px; text-align: center; justify-content: center"><span class="ac-badge ac-badge--dim" style="color: var(--ac-emit-90); border-color: var(--ac-emit-90)"><span style="letter-spacing: 0.64px; text-align: right">Full HD</span></span></span>
+</div>
+</div>
+
+
+
+</div><div class="ac-stack" style="--ac-gap: 18px; flex-direction: column" data-om-label="1">
+
+
+
+
+</div><div class="ac-stack" style="--ac-gap: 18px; gap: 24px" data-om-label="2">
+<div id="alarm-slot">
+
+</div>
+
+
+</div><div class="ac-stack" style="--ac-gap: 18px">
+
+
+<div id="alarm-slot">
+
+</div>
+</div>
+</div><div class="ac-grid ac-grid--console" style="position: static; grid-template-columns: repeat(3, minmax(0, 1fr))">
+
+
+
+<div class="ac-stack" style="--ac-gap: 18px; gap: 24px" data-om-label="Speed">
+<div class="ac-panel" style="display: flex; flex-direction: column; gap: 16px; border-top-right-radius: 6px">
+<span class="ac-panel__title" style="left: 12px; top: -23px"><label class="ac-check" style="font-size: 18px; gap: 6px; color: var(--ac-emit-90)"><input type="checkbox" style="width: 8px; height: 12px; border-width: 1.62px" checked="checked"><span style="display: inline">СКОРОСТЬ</span><span style="font-size: 18px; display: none">Remote Access</span></label></span>
+<div class="doc-knobs">
+<div class="doc-knob">
+<div class="ac-meter" id="k-gain">
+<div aria-label="Gain" aria-valuemax="100" aria-valuemin="0" aria-valuenow="62" class="ac-meter__track" role="progressbar" style="--ac-meter-value: 62">
+<div class="ac-meter__bar"></div>
+</div>
+<div class="ac-meter__scale"><span><span style="letter-spacing: 0.64px">←/→ · КОЛЕСО МЫШИ</span></span><span data-pct="">12 m/c</span></div>
+</div>
+<button aria-label="Gain down" class="ac-btn" data-knob="gain" data-step="-6" type="button">−</button>
+<button aria-label="Gain up" class="ac-btn" data-knob="gain" data-step="6" type="button">+</button>
+</div>
+
+
+
+</div>
+
+<div data-dc-group="" style="box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; justify-content: flex-start; align-items: flex-start"><span class="ac-row ac-row--wrap" style="--ac-gap: 8px; flex-direction: row; justify-content: flex-start; align-items: center; display: flex"><span class="ac-badge ac-badge--dim" style="padding-right: 8px; padding-left: 8px">F2</span><span class="ac-badge ac-badge--dim">View+Y</span><span class="ac-badge ac-badge--dim">Q вверх</span><span class="ac-badge ac-badge--dim">E вниз</span><span class="ac-badge ac-badge--dim">wasd</span></span><div data-dc-group="" style="box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; justify-content: flex-start"><button type="button" class="ac-toggle" aria-pressed="false" style="text-align: center; justify-content: flex-end; align-items: center"><span class="ac-badge ac-badge--dim" style="padding-right: 8px">F5</span><span>заблокировать скорость</span><span class="ac-toggle__track"><span class="ac-toggle__thumb"></span></span><span class="ac-toggle__state">OFF</span></button></div></div></div><div class="ac-panel" style="display: block">
+<span class="ac-panel__title">УСКОРЕНИЕ</span>
+<div class="ac-row ac-row--center ac-row--wrap" style="--ac-gap: 8px; flex-grow: 1; gap: 16px; padding-bottom: 0px">
+<div data-dc-group="" style="box-sizing: border-box; display: flex; flex-direction: row; gap: 8px; justify-content: flex-start; align-items: flex-start"><span class="ac-badge" style="letter-spacing: -1px; font-size: 8px">SHIFT</span></div>
+
+<button aria-pressed="true" class="ac-btn" data-trails="0.2" type="button">OFF</button><button aria-pressed="false" class="ac-btn" data-trails="0.3" type="button">X2</button><button aria-pressed="false" class="ac-btn" data-trails="0.12" type="button">X5</button>
+<button aria-pressed="false" class="ac-btn" data-trails="0" type="button">X10</button>
+
+</div>
+
+</div><div class="ac-panel" style="display: block; padding-top: 24px">
+<span class="ac-panel__title">ЧУВСТВИТЕЛЬНОСТЬ</span>
+<div class="doc-knobs">
+<div class="doc-knob">
+<div class="ac-meter" id="k-gain">
+<div aria-label="Gain" aria-valuemax="100" aria-valuemin="0" aria-valuenow="62" class="ac-meter__track" role="progressbar" style="--ac-meter-value: 62">
+<div class="ac-meter__bar"></div>
+</div>
+<div class="ac-meter__scale"><span>&nbsp;</span><span data-pct="">1.95</span></div>
+</div>
+<button aria-label="Gain down" class="ac-btn" data-knob="gain" data-step="-6" type="button">−</button>
+<button aria-label="Gain up" class="ac-btn" data-knob="gain" data-step="6" type="button">+</button>
+</div>
+
+
+
+</div>
+
+</div><div class="ac-panel ac-panel--dim">
+<span class="ac-panel__title"><span style="letter-spacing: 2.16px">ПЛАВНОСТь</span></span>
+<div class="ac-stack" style="--ac-gap: 10px">
+<div class="doc-marker" style="flex-direction: row; gap: 8px">
+<span class="doc-marker__key" style="font-size: 8px; padding-top: 8px; padding-right: 0px">ПЛАВНОСТЬ ПОЛЁТА</span>
+<span class="doc-marker__value" id="ebl-out" style="font-size: 38px; color: var(--ac-emit-90)">3.5 sec</span>
+<button aria-label="Bearing line left" class="ac-btn" data-ebl="-2.5" type="button" style="padding-right: 16px; padding-left: 16px">◄</button>
+<button aria-label="Bearing line right" class="ac-btn" data-ebl="2.5" type="button" style="padding-right: 16px; padding-left: 16px">►</button>
+</div>
+<div class="doc-marker" style="gap: 8px">
+<span class="doc-marker__key" style="font-size: 8px; padding-top: 8px">ПЛАВНОСТЬ ПОВОРОТА</span>
+<span class="doc-marker__value" id="vrm-out" style="font-size: 38px; color: var(--ac-emit-90)">1.62 sec</span>
+<button aria-label="Range marker in" class="ac-btn" data-vrm="-0.04" type="button" style="padding-right: 16px; padding-left: 16px">◄</button>
+<button aria-label="Range marker out" class="ac-btn" data-vrm="0.04" type="button" style="padding-right: 16px; padding-left: 16px">►</button>
+</div>
+</div>
+</div>
+
+
+</div><div class="ac-stack" style="--ac-gap: 18px; gap: 24px" data-om-label="2">
+<div class="ac-panel" style="display: flex; flex-direction: column; gap: 16px">
+<span class="ac-panel__title">УГОЛ ОБЗОРА</span>
+
+<div class="doc-knobs">
+<div class="doc-knob">
+<div class="ac-meter" id="k-gain">
+<div class="ac-meter__scale"><span><br></span><span><br></span><span><br></span><span><br></span><span><br></span><span><br></span><span><br></span><span data-pct="" style="font-size: 12px; color: var(--ac-emit-90)">65°</span><span><br></span><span><br></span><span><br></span><span><br></span></div><div aria-label="Gain" aria-valuemax="100" aria-valuemin="0" aria-valuenow="62" class="ac-meter__track" role="progressbar" style="--ac-meter-value: 62">
+<div class="ac-meter__bar"></div>
+</div>
+<div class="ac-meter__scale"><span>0°</span><span>50°</span><span>100°</span></div>
+</div>
+<button aria-label="Gain down" class="ac-btn" data-knob="gain" data-step="-6" type="button">−</button>
+<button aria-label="Gain up" class="ac-btn" data-knob="gain" data-step="6" type="button">+</button>
+</div>
+
+
+
+</div><div class="doc-knobs" style="opacity: 0.45; display: none">
+<div class="doc-knob">
+<div class="ac-meter" id="k-gain">
+<div aria-label="Gain" aria-valuemax="100" aria-valuemin="0" aria-valuenow="62" class="ac-meter__track" role="progressbar" style="--ac-meter-value: 62">
+<div class="ac-meter__bar"></div>
+</div>
+<div class="ac-meter__scale"><span><span style="letter-spacing: 0.64px">Ctrl + КОЛЕСО МЫШИ</span></span><span data-pct="">45 mm</span></div>
+</div>
+<button aria-label="Gain down" class="ac-btn" data-knob="gain" data-step="-6" type="button">−</button>
+<button aria-label="Gain up" class="ac-btn" data-knob="gain" data-step="6" type="button">+</button>
+</div>
+
+
+
+</div>
+<span class="ac-row ac-row--wrap" style="--ac-gap: 8px;"><span class="ac-badge ac-badge--dim"><span style="letter-spacing: 0.64px; text-align: right">CTRL + колесо мыши</span></span><span class="ac-badge ac-badge--dim"><span style="letter-spacing: 0.64px; text-align: right">FOCAL LENGHT ~35 MM</span></span></span></div><div class="ac-panel" style="display: block">
+<span class="ac-panel__title">ФОКУС</span>
+<div class="doc-knobs">
+<div class="doc-knob">
+<div class="ac-meter" id="k-gain">
+<div aria-label="Gain" aria-valuemax="100" aria-valuemin="0" aria-valuenow="62" class="ac-meter__track" role="progressbar" style="--ac-meter-value: 62">
+<div class="ac-meter__bar"></div>
+</div>
+<div class="ac-meter__scale"><span><span style="letter-spacing: 0.64px">Shift</span><span style="letter-spacing: 0.64px">&nbsp;+ КОЛЕСО МЫШИ</span></span><span data-pct="">5 m</span></div>
+</div>
+<button aria-label="Gain down" class="ac-btn" data-knob="gain" data-step="-6" type="button">−</button>
+<button aria-label="Gain up" class="ac-btn" data-knob="gain" data-step="6" type="button">+</button>
+</div>
+
+
+
+</div>
+
+</div><div class="ac-panel" style="display: block; padding-top: 24px">
+<span class="ac-panel__title" style="color: var(--ac-emit-90)">ГЛУБИНА РЕЗКОСТИ</span>
+<div class="doc-knobs">
+<div class="doc-knob">
+<div class="ac-meter" id="k-gain">
+<div aria-label="Gain" aria-valuemax="100" aria-valuemin="0" aria-valuenow="62" class="ac-meter__track" role="progressbar" style="--ac-meter-value: 62">
+<div class="ac-meter__bar"></div>
+</div>
+<div class="ac-meter__scale"><span><span style="letter-spacing: 0.64px">R + КОЛЕСО МЫШИ</span></span><span data-pct="">f/5.6</span></div>
+</div>
+<button aria-label="Gain down" class="ac-btn" data-knob="gain" data-step="-6" type="button">−</button>
+<button aria-label="Gain up" class="ac-btn" data-knob="gain" data-step="6" type="button">+</button>
+</div>
+
+
+
+</div>
+<div class="ac-row ac-row--wrap doc-softkeys" style="--ac-gap: 20px; gap: 18px">
+
+
+<div class="ac-row ac-row--center ac-row--wrap" style="--ac-gap: 8px">
+<span class="doc-softkeys__key" style="font-size: 12px; color: var(--ac-emit-90)">БОКЕ</span>
+<button aria-pressed="true" class="ac-btn" data-pulse="Short · 80 ns" type="button">КРУГ</button>
+<button aria-pressed="false" class="ac-btn" data-pulse="Medium · 300 ns" type="button">6</button>
+<button aria-pressed="false" class="ac-btn" data-pulse="Long · 1000 ns" type="button">8</button>
+</div><span class="ac-spacer"></span>
+
+
+
+</div>
+</div><div class="ac-panel ac-panel--dim">
+<span class="ac-panel__title">ИНФО</span>
+<dl class="ac-list ac-list--dense">
+
+<div class="ac-list__item">
+<dt class="ac-list__key">МОЯ РОЛЬ</dt>
+<span class="ac-list__fill"></span>
+<dd class="ac-list__value" data-ac-display-out="emitter">ХОСТ</dd>
+</div>
+<div class="ac-list__item">
+<dt class="ac-list__key">ВЕРСИЯ ИГРЫ</dt>
+<span class="ac-list__fill"></span>
+<dd class="ac-list__value" data-ac-display-out="peak">9.0.2</dd>
+</div>
+<div class="ac-list__item">
+<dt class="ac-list__key">ВЕРСИЯ МОДА</dt>
+<span class="ac-list__fill"></span>
+<dd class="ac-list__value" data-ac-display-out="mode">1.1.7</dd>
+</div>
+<div class="ac-list__item">
+<dt class="ac-list__key">КЛИЕНТОВ В ИГРЕ</dt>
+<span class="ac-list__fill"></span>
+<dd class="ac-list__value" data-ac-display-out="engine">0</dd>
+</div>
+</dl>
+</div>
+
+
+</div><div class="ac-stack" style="--ac-gap: 18px; gap: 24px" data-om-label="3">
+
+
+
+<div class="ac-panel ac-panel--bar">
+<div class="ac-panel__barTitle">GAMEPAD</div>
+<div class="ac-stack" style="--ac-gap: 12px">
+<div class="ac-readout">
+<div class="ac-readout__value" id="tx-value">ПОДКЛЮЧЕН</div>
+<div class="ac-readout__label ac-readout__label--plain" id="tx-note"><span style="background-color: transparent; letter-spacing: 0.1em">Minecraft Creper Xbox Onе</span><br></div>
+</div>
+
+
+<div hidden="" id="warmup">
+<div class="ac-meter ac-meter--dim">
+<div aria-label="Magnetron warm-up" aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" class="ac-meter__track" role="progressbar" style="--ac-meter-value: 0">
+<div class="ac-meter__bar"></div>
+</div>
+<div class="ac-meter__scale"><span>Warm-Up</span><span id="warmup-left">90 S</span></div>
+</div>
+</div>
+<button class="ac-btn ac-btn--block" id="tx-toggle" type="button">НАСТРОЙКА КОНТРОЛЛЕРА</button>
+</div>
+</div><div class="ac-panel ac-panel--dim">
+<span class="ac-panel__title">ГОРЯЧИЕ КЛАВИШИ</span>
+<div class="ac-stack" style="--ac-gap: 10px; justify-content: flex-start; align-items: flex-end; display: block">
+
+
+<div class="ac-stack" style="--ac-gap: 14px;">
+
+
+
+<div class="ac-table-scroll"><table class="ac-table ac-table--dense"><thead><tr><th>Клавиша</th><th>Действие</th></tr></thead><tbody><tr><td>VIEW+Y</td><td><span style="letter-spacing: 0.88px">Камера вкл/выкл</span></td></tr><tr><td>F2</td><td>Камера вкл/выкл</td></tr><tr><td>F5</td><td>ЗАБЛОКИРОВАТЬ СКОРОСТЬ</td></tr><tr><td>F8</td><td>НАЧАТЬ/ОСТАНОВИТЬ ЗАПИСЬ В OBS</td></tr><tr><td>F9</td><td>МЕТКА НА ЗАПИСИ</td></tr><tr><td>Q</td><td>ВВЕРХ/ВНИЗ</td></tr><tr><td>E</td><td>ВНИЗ</td></tr><tr><td>CTRL+КОЛЕСО</td><td>УГОЛ ОБЗОРА</td></tr><tr><td><span style="letter-spacing: 0.88px">SHift+КОЛЕСО</span></td><td>ГЛУБИНА РЕЗКОСТИ</td></tr><tr><td><span style="letter-spacing: 0.88px">r+КОЛЕСО</span></td><td>ФОКУС</td></tr><tr><td>WASD</td><td>ДВИГАТЬСЯ</td></tr></tbody></table></div>
+</div></div>
+</div></div>
+</div>
+
+
+
+<footer class="doc-foot">
+<span class="doc-mono">AMBER CONSOLE · REV 2.1.0 · MONOCHROME PLASMA UI</span>
+<a class="doc-mono" href="guide.html" style="color:var(--ac-ink-dim);text-shadow:var(--ac-glow-text-dim)">GO TO SYSTEM GUIDE ►</a>
+</footer><div class="ac-stack" style="--ac-gap: 18px">
+
+
+
+<div class="ac-readout"></div></div><div class="doc-console-head" style="gap: 24px; padding-left: 0px; padding-bottom: 0px; padding-top: 0px">
+<div>
+<div class="doc-wordmark" style="line-height: 1.2; display: none">FREECAMERA</div>
+<h1 id="headline">TIMELAPS</h1>
+</div>
+
+<div class="ac-row ac-row--wrap" style="--ac-gap: 8px">
+
+<button aria-pressed="false" class="ac-btn" data-pres="NORTH-UP" type="button">FREECAM</button><button aria-pressed="true" class="ac-btn" data-pres="HEAD-UP" type="button">TIMELAPS</button>
+<button aria-pressed="false" class="ac-btn" data-pres="COURSE-UP" type="button">CUSTOM VIEW 1</button><button aria-pressed="false" class="ac-btn" data-pres="COURSE-UP" type="button">CUSTOM VIEW 2</button>
+</div>
+</div><div class="ac-stack" style="--ac-gap: 18px">
+
+
+
+<div class="ac-readout"></div></div><div class="ac-panel">
+<span class="ac-panel__title">ЗАПИСЬ PNG-КАДРАМИ</span>
+<div class="ac-stack" style="--ac-gap: 10px;">
+
+
+<div class="ac-row ac-row--wrap" style="--ac-gap: 10px; gap: 8px"><button type="button" class="ac-btn">● ЗАПИСЬ</button><button type="button" class="ac-btn ac-btn--dim">■ СТОП</button><span class="ac-spacer"></span><span id="clock" style="text-align: left; font-size: 22px; flex-grow: 0; position: static; line-height: 2; color: var(--ac-emit-100)"><span style="color: var(--ac-emit-100); font-size: 22px; letter-spacing: 0.88px; text-transform: none">●</span></span><span id="clock" style="text-align: left; font-size: 38px; flex-grow: 0; position: static; color: var(--ac-emit-100)">ON AIR</span><span id="clock" style="text-align: left; font-size: 38px; flex-grow: 0; position: static; color: var(--ac-emit-100)">|</span><span id="clock" style="text-align: left; font-size: 38px; flex-grow: 0; position: static; color: var(--ac-emit-90)">00:03:26</span></div>
+<sc-for list="{{ capToggles }}" as="t" hint-placeholder-count="2">
+<button type="button" class="ac-toggle {{ t.cls }}" aria-pressed="{{ t.on }}" onClick="{{ t.flip }}"><span>{{ t.label }}</span><span class="ac-toggle__track"><span class="ac-toggle__thumb"></span></span><span class="ac-toggle__state">{{ t.txt }}</span></button>
+</sc-for>
+</div><div class="ac-stack" style="--ac-gap: 18px">
+
+
+<div id="alarm-slot">
+
+</div>
+<div class="ac-readout"></div></div><div class="ac-stack" style="--ac-gap: 18px">
+
+
+<div id="alarm-slot">
+
+</div>
+<div class="ac-readout"></div></div><div id="alarm-slot">
+
+<div class="ac-stack" style="--ac-gap: 18px; flex-direction: row; gap: 48px">
+
+
+<div data-dc-group="" style="box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; justify-content: flex-start; align-items: flex-start"><span class="ac-field__label">ИНТЕРВАЛ, СЕК:</span><label class="ac-field" style="flex-direction: row; gap: 12px"><input class="ac-input" type="text" value="6.0" style="text-align: left; padding-right: 6px; width: 220px"><div id="alarm-slot" style="padding-top: 0px; padding-right: 0px; padding-bottom: 0px; padding-left: 0px">
+
+<div class="ac-readout__label ac-readout__label--plain">▲</div><div class="ac-readout__label ac-readout__label--plain">▼</div></div></label></div><div data-dc-group="" style="box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; justify-content: flex-start; align-items: flex-start"><span class="ac-field__label">ОСТАНОВИТЬ ЧЕРЕЗ, МИН:</span><label class="ac-field" style="flex-direction: row; gap: 12px"><input class="ac-input" type="text" value="4.0" style="text-align: left; padding-right: 6px; width: 220px"><div id="alarm-slot" style="padding-top: 0px; padding-right: 0px; padding-bottom: 0px; padding-left: 0px">
+
+<div class="ac-readout__label ac-readout__label--plain">▲</div><div class="ac-readout__label ac-readout__label--plain">▼</div></div></label></div>
+</div><div class="ac-stack" style="--ac-gap: 18px">
+
+
+<div id="alarm-slot">
+
+</div>
+<div class="ac-readout"></div></div><div data-dc-group="" style="box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; justify-content: flex-start; align-items: flex-start"><span class="ac-field__label">ПАПКА:</span><label class="ac-field" style="flex-direction: row; gap: 8px"><input class="ac-input" type="text" value="~/Fantasy_Blacksmith_Simulator/02_Assets/03_IMAGES" style="text-align: left; padding-right: 6px; width: 620px"><button type="button" class="ac-btn">СОХРАНИТЬ</button></label></div><div class="ac-stack" style="--ac-gap: 18px">
+
+
+<div id="alarm-slot">
+
+</div>
+<div class="ac-readout"></div></div></div>
+
+</div>
+
+
+
+</main><div class="ac-stack" style="--ac-gap: 18px">
+
+
+
+</div>
+
+<sc-if value="{{ is.overview }}" hint-placeholder-val="{{ false }}"><div aria-labelledby="tab-overview" class="ac-grid ac-grid--console" id="view-overview" role="tabpanel">
+
+<div class="ac-stack" style="--ac-gap: 18px">
+<div class="ac-panel">
+<span class="ac-panel__title">Host Load</span>
+<div class="ac-stack" style="--ac-gap: 14px">
+
+<div class="ac-meter" id="m-cpu">
+<div aria-label="CPU" aria-valuemax="100" aria-valuemin="0" aria-valuenow="34" class="ac-meter__track" role="progressbar" style="--ac-meter-value: 34">
+<div class="ac-meter__bar"></div>
+</div>
+<div class="ac-meter__scale"><span>CPU</span><span data-pct="">34%</span></div>
+</div>
+<div class="ac-meter" id="m-mem">
+<div aria-label="Memory" aria-valuemax="100" aria-valuemin="0" aria-valuenow="61" class="ac-meter__track" role="progressbar" style="--ac-meter-value: 61">
+<div class="ac-meter__bar"></div>
+</div>
+<div class="ac-meter__scale"><span data-gb="">Memory · 19.5 / 32 GB</span><span data-pct="">61%</span></div>
+</div>
+<div class="ac-meter ac-meter--dim" id="m-swap">
+<div aria-label="Swap" aria-valuemax="100" aria-valuemin="0" aria-valuenow="3" class="ac-meter__track" role="progressbar" style="--ac-meter-value: 3">
+<div class="ac-meter__bar"></div>
+</div>
+<div class="ac-meter__scale"><span>Swap</span><span data-pct="">3%</span></div>
+</div>
+<div class="ac-meter" id="m-io">
+<div aria-label="Disk I O" aria-valuemax="100" aria-valuemin="0" aria-valuenow="18" class="ac-meter__track" role="progressbar" style="--ac-meter-value: 18">
+<div class="ac-meter__bar"></div>
+</div>
+<div class="ac-meter__scale"><span>Disk I/O</span><span data-pct="">18%</span></div>
+</div>
+</div>
+</div>
+<div class="ac-panel">
+<span class="ac-panel__title">Network</span>
+<div class="doc-net">
+<div class="ac-readout ac-readout--inline">
+<div class="ac-readout__label ac-readout__label--plain">▼ Down</div>
+<div class="ac-readout__value" id="n-down">118<span class="ac-readout__unit">Mb/s</span></div>
+</div>
+<div class="ac-readout ac-readout--inline">
+<div class="ac-readout__label ac-readout__label--plain">▲ Up</div>
+<div class="ac-readout__value" id="n-up">27<span class="ac-readout__unit">Mb/s</span></div>
+</div>
+</div>
+
+<div aria-label="Availability, last 30 days: 100 percent every day except two, at 97 and 62 percent" class="doc-spark" role="img">
+<span class="doc-spark__bar" style="--h: 100"></span>
+<span class="doc-spark__bar" style="--h: 100"></span>
+<span class="doc-spark__bar" style="--h: 100"></span>
+<span class="doc-spark__bar" style="--h: 100"></span>
+<span class="doc-spark__bar" style="--h: 100"></span>
+<span class="doc-spark__bar doc-spark__bar--down" style="--h: 62"></span>
+<span class="doc-spark__bar" style="--h: 100"></span>
+<span class="doc-spark__bar" style="--h: 100"></span>
+<span class="doc-spark__bar" style="--h: 100"></span>
+<span class="doc-spark__bar" style="--h: 100"></span>
+<span class="doc-spark__bar" style="--h: 100"></span>
+<span class="doc-spark__bar" style="--h: 100"></span>
+<span class="doc-spark__bar" style="--h: 100"></span>
+<span class="doc-spark__bar" style="--h: 100"></span>
+<span class="doc-spark__bar" style="--h: 100"></span>
+<span class="doc-spark__bar" style="--h: 100"></span>
+<span class="doc-spark__bar doc-spark__bar--down" style="--h: 97"></span>
+<span class="doc-spark__bar" style="--h: 100"></span>
+<span class="doc-spark__bar" style="--h: 100"></span>
+<span class="doc-spark__bar" style="--h: 100"></span>
+<span class="doc-spark__bar" style="--h: 100"></span>
+<span class="doc-spark__bar" style="--h: 100"></span>
+<span class="doc-spark__bar" style="--h: 100"></span>
+<span class="doc-spark__bar" style="--h: 100"></span>
+<span class="doc-spark__bar" style="--h: 100"></span>
+<span class="doc-spark__bar" style="--h: 100"></span>
+<span class="doc-spark__bar" style="--h: 100"></span>
+<span class="doc-spark__bar" style="--h: 100"></span>
+<span class="doc-spark__bar" style="--h: 100"></span>
+<span class="doc-spark__bar" style="--h: 100"></span>
+</div>
+<div class="doc-spark__scale"><span>30 Days Ago</span><span>99.7% Available</span><span>Today</span></div>
+</div>
+<div class="ac-statusbar" role="status">
+<span id="status">STATUS:NOMINAL</span>
+<span id="running">8 OF 8 RUNNING</span>
+</div>
+
+<div id="alarm-slot"></div>
+</div>
+
+<div class="ac-stack" style="--ac-gap: 18px">
+<div class="ac-panel ac-panel--dim">
+<span class="ac-panel__title">Disks</span>
+<dl class="ac-list ac-list--dense">
+<div class="ac-list__item">
+<dt class="ac-list__key">Disk 1 · 8TB</dt>
+<span class="ac-list__fill"></span>
+<dd class="ac-list__value">OK 39°C</dd>
+</div>
+<div class="ac-list__item">
+<dt class="ac-list__key">Disk 2 · 8TB</dt>
+<span class="ac-list__fill"></span>
+<dd class="ac-list__value">OK 41°C</dd>
+</div>
+<div class="ac-list__item">
+<dt class="ac-list__key">Disk 3 · 8TB</dt>
+<span class="ac-list__fill"></span>
+<dd class="ac-list__value">OK 44°C</dd>
+</div>
+<div class="ac-list__item">
+<dt class="ac-list__key">Cache · 1TB</dt>
+<span class="ac-list__fill"></span>
+<dd class="ac-list__value">OK 36°C</dd>
+</div>
+</dl>
+</div>
+<div class="ac-panel ac-panel--bar">
+<div class="ac-panel__barTitle">Last Backup</div>
+<div class="ac-readout">
+<div class="ac-readout__value" id="b-size">41.2<span class="ac-readout__unit">GB</span></div>
+<div class="ac-readout__label ac-readout__label--plain" id="b-when">Completed 04:00</div>
+</div>
+</div>
+<button class="ac-btn" id="backup" type="button">Run Backup Now</button>
+<div class="ac-panel ac-panel--dim">
+<span class="ac-panel__title">Daemons</span>
+<fieldset class="doc-bits">
+
+<legend class="ac-sr-only">Daemons</legend>
+<label class="ac-check"><input checked="" type="checkbox"><span>Auto-Update</span></label>
+<label class="ac-check"><input checked="" type="checkbox"><span>Nightly Snapshot</span></label>
+<label class="ac-check"><input type="checkbox"><span>Remote Access</span></label>
+<label class="ac-check"><input checked="" type="checkbox"><span>Metrics Agent</span></label>
+</fieldset>
+</div>
+<div class="ac-row ac-row--end ac-push">
+<button class="ac-btn ac-btn--lg" data-ac-dialog-open="restart-dialog" type="button">Restart Host</button>
+</div>
+</div>
+</div></sc-if>
+
+<sc-if value="{{ is.services }}" hint-placeholder-val="{{ true }}"></sc-if>
+
+<sc-if value="{{ is.storage }}" hint-placeholder-val="{{ false }}"><div aria-labelledby="tab-storage" class="ac-grid ac-grid--console" id="view-storage" role="tabpanel">
+<div class="ac-stack" style="--ac-gap: 18px">
+<div class="ac-panel">
+<span class="ac-panel__title">Pools</span>
+<div class="ac-stack" style="--ac-gap: 18px">
+<div class="ac-meter ac-meter--lg">
+<div aria-label="Tank pool" aria-valuemax="100" aria-valuemin="0" aria-valuenow="68" class="ac-meter__track" role="progressbar" style="--ac-meter-value: 68">
+<div class="ac-meter__bar"></div>
+</div>
+<div class="ac-meter__scale"><span>Tank · Raidz1 · 10.9 / 16 TB</span><span>68%</span></div>
+</div>
+
+<div class="ac-meter ac-meter--lg ac-meter--alarm">
+<div aria-label="Cache pool" aria-valuemax="100" aria-valuemin="0" aria-valuenow="94" class="ac-meter__track" role="progressbar" style="--ac-meter-value: 94">
+<div class="ac-meter__bar"></div>
+</div>
+<div class="ac-meter__scale"><span>Cache · Mirror · 0.94 / 1 TB</span><span>94%</span></div>
+</div>
+</div>
+</div>
+<div class="ac-panel ac-panel--dim">
+<span class="ac-panel__title">Datasets</span>
+<div class="ac-table-scroll">
+<table class="ac-table ac-table--dense doc-datasets">
+<thead>
+<tr><th>Dataset</th><th class="ac-table__num">Used</th><th class="ac-table__num">Quota</th><th class="ac-table__num">Snaps</th></tr>
+</thead>
+<tbody>
+<tr><td>tank/media</td><td class="ac-table__num">8.10 TB</td><td class="ac-table__num">12.0 TB</td><td class="ac-table__num">14</td></tr>
+<tr><td>tank/photos</td><td class="ac-table__num">1.62 TB</td><td class="ac-table__num">2.00 TB</td><td class="ac-table__num">96</td></tr>
+<tr><td>tank/docs</td><td class="ac-table__num">0.21 TB</td><td class="ac-table__num">0.50 TB</td><td class="ac-table__num">96</td></tr>
+<tr><td>tank/backup</td><td class="ac-table__num">0.97 TB</td><td class="ac-table__num">1.50 TB</td><td class="ac-table__num">30</td></tr>
+<tr><td>cache/appdata</td><td class="ac-table__num">0.94 TB</td><td class="ac-table__num">1.00 TB</td><td class="ac-table__num">7</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="ac-stack" style="--ac-gap: 18px">
+<div class="ac-panel ac-panel--bar">
+<div class="ac-panel__barTitle">Scrub</div>
+<div class="ac-stack" style="--ac-gap: 14px">
+<div class="ac-readout">
+<div class="ac-readout__value" id="s-pct">0<span class="ac-readout__unit">%</span></div>
+<div class="ac-readout__label ac-readout__label--plain" id="s-state">Last Run 19 Jul · 0 Errors</div>
+</div>
+<div class="ac-meter" id="s-meter">
+<div aria-label="Scrub progress" aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" class="ac-meter__track" role="progressbar" style="--ac-meter-value: 0">
+<div class="ac-meter__bar"></div>
+</div>
+<div class="ac-meter__scale"><span>0</span><span>50</span><span>100</span></div>
+</div>
+<button class="ac-btn ac-btn--block" id="scrub" type="button">Start Scrub</button>
+</div>
+</div>
+<div class="ac-panel ac-panel--dim">
+<span class="ac-panel__title">Snapshots</span>
+<dl class="ac-list ac-list--dense">
+<div class="ac-list__item">
+<dt class="ac-list__key">Hourly</dt>
+<span class="ac-list__fill"></span>
+<dd class="ac-list__value">24 KEPT</dd>
+</div>
+<div class="ac-list__item">
+<dt class="ac-list__key">Daily</dt>
+<span class="ac-list__fill"></span>
+<dd class="ac-list__value">30 KEPT</dd>
+</div>
+<div class="ac-list__item">
+<dt class="ac-list__key">Monthly</dt>
+<span class="ac-list__fill"></span>
+<dd class="ac-list__value">12 KEPT</dd>
+</div>
+<div class="ac-list__item">
+<dt class="ac-list__key">Offsite</dt>
+<span class="ac-list__fill"></span>
+<dd class="ac-list__value">04:00 DAILY</dd>
+</div>
+</dl>
+</div>
+</div>
+</div></sc-if>
+
+
+
+
+<footer class="doc-foot">
+<span class="doc-mono">AMBER CONSOLE · REV 2.1.0 · MONOCHROME PLASMA UI</span>
+<a class="doc-mono" href="guide.html" style="color:var(--ac-ink-dim);text-shadow:var(--ac-glow-text-dim)">GO TO SYSTEM GUIDE ►</a>
+</footer>
+</main><div class="ac-setup">
+<div class="ac-setup__grid">
+
+<div class="ac-panel">
+<span class="ac-panel__title">▮ Plasma Gases</span>
+<p class="doc-displays__note">Gas emitting directly. No phosphor in the stack.</p>
+<fieldset class="doc-displays">
+<legend class="ac-sr-only">Plasma gases</legend>
+<label class="ac-radio doc-display">
+<input data-ac-display="" data-ac-emitter="neon" data-ac-peak="585.2 nm" data-ac-sims="plasma" data-ac-tech="plasma" name="ac-display" type="radio">
+<span class="doc-display__name">Neon</span>
+<span class="doc-display__fill"></span>
+<span class="doc-display__note">Orange-red 585nm</span>
+</label>
+<label class="ac-radio doc-display">
+<input data-ac-display="" data-ac-emitter="helium" data-ac-peak="587.6 nm" data-ac-sims="plasma" data-ac-tech="plasma" name="ac-display" type="radio">
+<span class="doc-display__name">Helium</span>
+<span class="doc-display__fill"></span>
+<span class="doc-display__note">Pale pink 588nm</span>
+</label>
+<label class="ac-radio doc-display">
+<input data-ac-display="" data-ac-emitter="argon" data-ac-peak="696.5 nm" data-ac-sims="plasma" data-ac-tech="plasma" name="ac-display" type="radio">
+<span class="doc-display__name">Argon</span>
+<span class="doc-display__fill"></span>
+<span class="doc-display__note">Lavender 696nm</span>
+</label>
+<label class="ac-radio doc-display">
+<input data-ac-display="" data-ac-emitter="krypton" data-ac-peak="587.1 nm" data-ac-sims="plasma" data-ac-tech="plasma" name="ac-display" type="radio">
+<span class="doc-display__name">Krypton</span>
+<span class="doc-display__fill"></span>
+<span class="doc-display__note">Violet 587nm</span>
+</label>
+</fieldset>
+</div>
+
+<div class="ac-panel">
+<span class="ac-panel__title">▯ CRT Phosphors</span>
+<p class="doc-displays__note">A beam on a phosphor, which emits and then persists.</p>
+<fieldset class="doc-displays">
+<legend class="ac-sr-only">CRT phosphors</legend>
+<p class="doc-displays__group">General purpose · built to be read</p>
+<label class="ac-radio doc-display">
+<input data-ac-display="" data-ac-emitter="p1" data-ac-peak="525 nm" data-ac-sims="crt" data-ac-tech="crt" name="ac-display" type="radio">
+<span class="doc-display__name">P1</span>
+<span class="doc-display__use">Scope</span>
+<span class="doc-display__fill"></span>
+<span class="doc-display__note">Green 525nm</span>
+</label>
+<label class="ac-radio doc-display">
+<input data-ac-display="" data-ac-emitter="p3" data-ac-peak="590 nm" data-ac-sims="crt" data-ac-tech="crt" name="ac-display" type="radio">
+<span class="doc-display__name">P3</span>
+<span class="doc-display__use">Terminal</span>
+<span class="doc-display__fill"></span>
+<span class="doc-display__note">Amber 590nm</span>
+</label>
+<label class="ac-radio doc-display">
+<input data-ac-display="" data-ac-emitter="p4" data-ac-peak="450+560 nm" data-ac-sims="crt" data-ac-tech="crt" name="ac-display" type="radio">
+<span class="doc-display__name">P4</span>
+<span class="doc-display__use">Television</span>
+<span class="doc-display__fill"></span>
+<span class="doc-display__note">White 450+560nm</span>
+</label>
+<label class="ac-radio doc-display">
+<input data-ac-display="" data-ac-emitter="p31" data-ac-peak="520 nm" data-ac-sims="crt" data-ac-tech="crt" name="ac-display" type="radio">
+<span class="doc-display__name">P31</span>
+<span class="doc-display__use">Monitor</span>
+<span class="doc-display__fill"></span>
+<span class="doc-display__note">Green 520nm</span>
+</label>
+<p class="doc-displays__group">Specialized · built for an instrument</p>
+<label class="ac-radio doc-display">
+<input checked="" data-ac-display="" data-ac-emitter="p7" data-ac-peak="450/558 nm" data-ac-sims="crt" data-ac-tech="crt" name="ac-display" type="radio">
+<span class="doc-display__name">P7</span>
+<span class="doc-display__use">Radar</span>
+<span class="doc-display__fill"></span>
+<span class="doc-display__note">Blue+green 450/558nm</span>
+</label>
+<label class="ac-radio doc-display">
+<input data-ac-display="" data-ac-emitter="p11" data-ac-peak="460 nm" data-ac-sims="crt" data-ac-tech="crt" name="ac-display" type="radio">
+<span class="doc-display__name">P11</span>
+<span class="doc-display__use">Photographic</span>
+<span class="doc-display__fill"></span>
+<span class="doc-display__note">Blue 460nm</span>
+</label>
+<label class="ac-radio doc-display">
+<input data-ac-display="" data-ac-emitter="p39" data-ac-peak="525 nm" data-ac-sims="crt" data-ac-tech="crt" name="ac-display" type="radio">
+<span class="doc-display__name">P39</span>
+<span class="doc-display__use">Slow decay</span>
+<span class="doc-display__fill"></span>
+<span class="doc-display__note">Green 525nm</span>
+</label>
+</fieldset>
+</div>
+
+
+<div class="ac-panel">
+<span class="ac-panel__title">Switches</span>
+<p class="doc-switches__axis">Simulation · never a color</p>
+<div class="doc-switches">
+<button aria-pressed="false" class="ac-toggle" data-ac-sim="plasma" type="button">
+<span>Plasma</span><span class="ac-toggle__track"><span class="ac-toggle__thumb"></span></span><span class="ac-toggle__state">OFF</span>
+</button>
+<button aria-pressed="true" class="ac-toggle ac-toggle--on" data-ac-sim="crt" type="button">
+<span>CRT</span><span class="ac-toggle__track"><span class="ac-toggle__thumb"></span></span><span class="ac-toggle__state">ON</span>
+</button>
+
+<button aria-pressed="true" class="ac-toggle ac-toggle--on" data-ac-style="retrace" type="button">
+<span>Retrace Band</span><span class="ac-toggle__track"><span class="ac-toggle__thumb"></span></span><span class="ac-toggle__state">ON</span>
+</button>
+</div>
+<p class="doc-switches__axis">Style &amp; engine · never the hardware</p>
+<div class="doc-switches">
+
+<button aria-pressed="false" class="ac-toggle" data-ac-engine="" disabled="" type="button">
+<span>JS Effects</span><span class="ac-toggle__track"><span class="ac-toggle__thumb"></span></span><span class="ac-toggle__state">OFF</span>
+</button>
+
+<button aria-pressed="true" class="ac-toggle ac-toggle--on" data-ac-style="classic" type="button">
+<span>Classic Buttons</span><span class="ac-toggle__track"><span class="ac-toggle__thumb"></span></span><span class="ac-toggle__state">ON</span>
+</button>
+</div>
+
+<p class="doc-displays__note" data-ac-style-note="retrace" hidden="">The retrace band is part of the CRT simulation, and there is no sweep across a plasma panel to switch off.</p>
+<p class="doc-displays__note" data-ac-engine-note="">JS Effects need the CRT simulation and a phosphor that holds long enough to see.</p>
+<p class="doc-displays__note" data-ac-engine-off="" hidden="">JS Effects off: no ghosting, smear or framebuffer
+        decay. Everything else here is CSS.</p>
+<div class="doc-engine" data-ac-engine-on="" hidden="">
+<span class="doc-engine__title">Running · what CSS cannot do</span>
+<ul class="doc-engine__list">
+<li><b>Ghosting</b> — rewritten text leaves its old value to decay</li>
+<li><b>Scroll smear</b> — the image trails while the page moves</li>
+<li><b>Framebuffer decay</b> — the old screen drains behind the new</li>
+</ul>
+</div>
+</div>
+
+<div class="ac-stack" style="--ac-gap: 24px">
+<div class="ac-panel ac-panel--dim">
+<span class="ac-panel__title">State</span>
+<dl class="ac-list ac-list--dense">
+<div class="ac-list__item">
+<dt class="ac-list__key">Technology</dt>
+<span class="ac-list__fill"></span>
+<dd class="ac-list__value" data-ac-display-out="tech">CRT</dd>
+</div>
+<div class="ac-list__item">
+<dt class="ac-list__key">Emitter</dt>
+<span class="ac-list__fill"></span>
+<dd class="ac-list__value" data-ac-display-out="emitter">P7</dd>
+</div>
+<div class="ac-list__item">
+<dt class="ac-list__key">Emission</dt>
+<span class="ac-list__fill"></span>
+<dd class="ac-list__value" data-ac-display-out="peak">450/558 nm</dd>
+</div>
+<div class="ac-list__item">
+<dt class="ac-list__key">Mode</dt>
+<span class="ac-list__fill"></span>
+<dd class="ac-list__value" data-ac-display-out="mode">PRESET</dd>
+</div>
+<div class="ac-list__item">
+<dt class="ac-list__key">Engine</dt>
+<span class="ac-list__fill"></span>
+<dd class="ac-list__value" data-ac-display-out="engine">CSS ONLY</dd>
+</div>
+</dl>
+</div>
+
+<div class="ac-panel ac-panel--dim">
+<span class="ac-panel__title">Technology</span>
+
+<p class="doc-info" data-ac-display-info="plasma" hidden="">A gas in a sealed gap, struck by a
+          sustain pulse. It emits directly — no phosphor in the stack — so the panel lights one
+          hue and varies only how hard it is driven.</p>
+
+<p class="doc-info" data-ac-display-info="plasma/argon" hidden="">Argon puts most of its
+          output past 700nm, where the eye scores under 0.01 — so the 696.5nm peak above is the
+          strongest line, not the color. What you see is the faint 415–475nm group, a hundred
+          times weaker and a hundred times better placed. It is also why argon is a dim GAS — though not a dim palette: every stop here is solved to the same contrast ratio as every other, so what changes between displays is the hue, never the brightness.</p>
+<p class="doc-info" data-ac-display-info="plasma/krypton" hidden="">Krypton spreads its
+          visible output across a blue-violet cluster at 427–450nm, a green line at 557.0nm and a
+          yellow one at 587.1nm. Spread that wide integrates close to white, which is why the
+          panel reads violet rather than any one of those colors.</p>
+<p class="doc-info" data-ac-display-info="crt">A beam sweeps a phosphor coating,
+          which emits while struck and then persists. The color belongs to the phosphor, not the
+          beam; the P-number names the compound.</p>
+<p class="doc-info" data-ac-display-info="plasma/neon" hidden="">The gas the plasma panel was actually built on, and what this framework opens to. In a low-pressure glow the 2p→1s array dominates — the lowest excited states that radiate visibly, populated far more heavily than anything above them — so the discharge is one narrow orange-red rather than a mixture. Nixie tubes and the first flat panels ran on it.</p>
+<p class="doc-info" data-ac-display-info="plasma/helium" hidden="">The palest gas here, and structurally so: helium has no low-lying manifold to dominate the way the heavier gases do. Its visible lines all fall from n=3 and n=4 at comparable energies, so none outranks the rest and every one contributes. That integrates to near-white with a pink cast — 587.6nm carries the luminance while 447.1nm and 667.8nm pull it off the blackbody locus. A display gas by mixture rather than on its own.</p>
+<p class="doc-info" data-ac-display-info="crt/p1" hidden="">Zn₂SiO₄:Mn — willemite, the oldest CRT phosphor and the one the first oscilloscopes and radar indicators were built around. A silicate host rather than a sulfide, so a narrow 48nm band against P31's 78nm: a purer green, and a less efficient one. P39 is this same compound with arsenic added to stretch the decay.</p>
+<p class="doc-info" data-ac-display-info="crt/p3" hidden="">The amber terminal, and the ramp this framework was drawn against. Not a pure orange but a broad band with real green content — the fit lands at 594nm across 110nm — which is what holds amber text legible at small sizes. It was the standard alternative to green on office terminals, sold on being easier on the eyes across a working day.</p>
+<p class="doc-info" data-ac-display-info="crt/p31" hidden="">ZnS:Cu — the green everybody actually pictures when they picture a terminal or a laboratory oscilloscope. It carries the highest luminous efficiency of any phosphor here, sitting near the peak of the eye's photopic curve, which is why it displaced the willemites for anything meant to be looked at directly rather than photographed.</p>
+<p class="doc-info" data-ac-display-info="crt/p7">The radar phosphor, and it went onto scope tubes for a reason: the flash gives
+          position and the trail gives history. Two coatings, not one. The beam writes into a blue
+          ZnS:Ag layer that decays in microseconds, and that layer's own photons pump a
+          yellow-green one behind it which holds for seconds. So the ink is blue and the halo is
+          green: text you are reading is being re-struck sixty times a second, and text that stops
+          being written leaves only the glow.</p>
+<p class="doc-info" data-ac-display-info="crt/p39" hidden="">P1's willemite with arsenic added, which lengthens the decay by orders of magnitude
+          and leaves the color alone — this palette and P1 are the same green, and differ only in
+          how long it lasts. At hundreds of milliseconds the screen is still near full brightness
+          when the next refresh arrives, so there is no flicker to see at any refresh rate. It is
+          paid for in smear.</p>
+<p class="doc-info" data-ac-display-info="crt/p11" hidden="">A photographic-recording phosphor. Blue is where film emulsion is most sensitive, so
+          P11 was fitted to screens meant to be photographed rather than watched — and watched, it
+          is the worst screen here. It decays in tens of microseconds, three orders below a
+          refresh interval, so the screen is genuinely dark between frames. Short persistence and
+          heavy flicker are the same fact.</p>
+<p class="doc-info" data-ac-display-info="crt/p4" hidden="">The television white, and a BLEND rather than a cascade: a blue and a yellow emitter
+          mixed into one coating, emitting together, which the eye integrates to white. That is
+          what separates it from P7 — two powders mixed have one color, two powders layered emit
+          in sequence and the color changes as you watch.</p>
+</div>
+</div>
+</div>
+<div class="ac-setup__foot">
+<button class="ac-btn" data-ac-display-reset="" type="button">УСТАНОВИТЬ ПО УМОЛЧАНИЮ</button><button class="ac-btn" data-ac-display-reset="" type="button">СБРОСИТЬ</button>
+<span class="ac-spacer"></span>
+<span class="doc-setup-hint">A preset sets the display and its simulation. Everything stays adjustable — and Reset puts all of it back, switches, styles and engine alike.</span>
+</div>
+</div>
+
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1951}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { tab: 'services' }; }
+  renderVals() {
+    const T = ['overview', 'services', 'storage'], t = this.state.tab, sel = {}, is = {}, go = {};
+    for (const k of T) { sel[k] = t === k ? 'true' : 'false'; is[k] = t === k; go[k] = () => this.setState({ tab: k }); }
+    return { sel, is, go };
+  }
+}
+</script>
+</body>
+</html>
